@@ -1,0 +1,42 @@
+{
+  "rows_total": 10322,
+  "rows_train": 8241,
+  "rows_test": 2051,
+  "rows_purged": 30,
+  "scenarios_total": 5,
+  "train_fraction": 0.8,
+  "purge_gap_windows_requested": 3,
+  "window_size": 20,
+  "window_stride": 5,
+  "technique_counts_train": {
+    "T1547": 6485,
+    "T1003": 958,
+    "T1059": 325,
+    "T1087": 299,
+    "T1218": 174
+  },
+  "technique_counts_test": {
+    "T1547": 1619,
+    "T1003": 238,
+    "T1059": 79,
+    "T1087": 73,
+    "T1218": 42
+  },
+  "scenario_counts_train": {
+    "persistence_run_keys_standard_user": 6485,
+    "credential_access_mimikatz_logonpasswords": 958,
+    "execution_empire_launcher_vbs": 325,
+    "discovery_empire_shell_net_local_users": 299,
+    "defense_evasion_mshta_vbscript_execute_psh": 174
+  },
+  "scenario_counts_test": {
+    "persistence_run_keys_standard_user": 1619,
+    "credential_access_mimikatz_logonpasswords": 238,
+    "execution_empire_launcher_vbs": 79,
+    "discovery_empire_shell_net_local_users": 73,
+    "defense_evasion_mshta_vbscript_execute_psh": 42
+  },
+  "rows_train_features": 8241,
+  "rows_test_features": 2051,
+  "rows_purged_windows": 30
+}

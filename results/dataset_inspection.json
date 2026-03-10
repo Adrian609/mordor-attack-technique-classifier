@@ -1,0 +1,47 @@
+[
+  {
+    "scenario_name":"credential_access_mimikatz_logonpasswords",
+    "canonical_name":"credential_access_mimikatz_logonpasswords",
+    "technique_id":"T1003",
+    "file_path":"C:\\Users\\Arod6\\PycharmProjects\\mordor-attack-technique-classifier\\data\\raw\\mordor\\credential_access_mimikatz_logonpasswords\\empire_mimikatz_logonpasswords_2020-08-07103224.json",
+    "size_mb":41.465,
+    "json_format_guess":"jsonl",
+    "sample_keys":"[\"@timestamp\", \"@version\", \"AccountName\", \"AccountType\", \"CallTrace\", \"Channel\", \"Domain\", \"EventID\", \"EventReceivedTime\", \"EventTime\", \"EventType\", \"ExecutionProcessID\", \"GrantedAccess\", \"Hostname\", \"Keywords\", \"Message\", \"OpcodeValue\", \"ProcessId\", \"ProviderGuid\", \"RecordNumber\", \"RuleName\", \"Severity\", \"SeverityValue\", \"SourceImage\", \"SourceModuleName\"]"
+  },
+  {
+    "scenario_name":"defense_evasion_mshta_vbscript_execute_psh",
+    "canonical_name":"defense_evasion_cmd_mshta_vbscript_execute_psh",
+    "technique_id":"T1218",
+    "file_path":"C:\\Users\\Arod6\\PycharmProjects\\mordor-attack-technique-classifier\\data\\raw\\mordor\\defense_evasion_mshta_vbscript_execute_psh\\cmd_mshta_vbscript_execute_psh_2020-10-2202580804.json",
+    "size_mb":1.596,
+    "json_format_guess":"jsonl",
+    "sample_keys":"[\"@timestamp\", \"Channel\", \"EventID\", \"Hostname\", \"Keywords\", \"Level\", \"Message\", \"ProviderGuid\", \"SourceName\", \"Task\", \"TimeCreated\"]"
+  },
+  {
+    "scenario_name":"discovery_empire_shell_net_local_users",
+    "canonical_name":"discovery_empire_shell_net_local_users",
+    "technique_id":"T1087",
+    "file_path":"C:\\Users\\Arod6\\PycharmProjects\\mordor-attack-technique-classifier\\data\\raw\\mordor\\discovery_empire_shell_net_local_users\\empire_shell_net_local_users_2020-09-21192606.json",
+    "size_mb":4.563,
+    "json_format_guess":"jsonl",
+    "sample_keys":"[\"@timestamp\", \"@version\", \"AccountName\", \"AccountType\", \"Category\", \"Channel\", \"Domain\", \"EventID\", \"EventReceivedTime\", \"EventTime\", \"EventTypeOrignal\", \"ExecutionProcessID\", \"Hostname\", \"Image\", \"Keywords\", \"Opcode\", \"OpcodeValue\", \"ProcessGuid\", \"ProviderGuid\", \"RecordNumber\", \"RuleName\", \"Severity\", \"SeverityValue\", \"SourceModuleName\", \"SourceModuleType\"]"
+  },
+  {
+    "scenario_name":"execution_empire_launcher_vbs",
+    "canonical_name":"execution_empire_launcher_vbs",
+    "technique_id":"T1059",
+    "file_path":"C:\\Users\\Arod6\\PycharmProjects\\mordor-attack-technique-classifier\\data\\raw\\mordor\\execution_empire_launcher_vbs\\empire_launcher_vbs_2020-09-04160940.json",
+    "size_mb":5.365,
+    "json_format_guess":"jsonl",
+    "sample_keys":"[\"@timestamp\", \"@version\", \"Application\", \"Category\", \"Channel\", \"EventID\", \"EventReceivedTime\", \"EventTime\", \"EventType\", \"ExecutionProcessID\", \"FilterRTID\", \"Hostname\", \"Keywords\", \"LayerName\", \"LayerRTID\", \"Message\", \"Opcode\", \"OpcodeValue\", \"ProcessId\", \"Protocol\", \"ProviderGuid\", \"RecordNumber\", \"Severity\", \"SeverityValue\", \"SourceAddress\"]"
+  },
+  {
+    "scenario_name":"persistence_run_keys_standard_user",
+    "canonical_name":"persistence_run_keys_standard_user",
+    "technique_id":"T1547",
+    "file_path":"C:\\Users\\Arod6\\PycharmProjects\\mordor-attack-technique-classifier\\data\\raw\\mordor\\persistence_run_keys_standard_user\\empire_persistence_registry_modification_run_keys_standard_user_2020-09-04030609.json",
+    "size_mb":76.601,
+    "json_format_guess":"jsonl",
+    "sample_keys":"[\"@timestamp\", \"@version\", \"Application\", \"Category\", \"Channel\", \"EventID\", \"EventReceivedTime\", \"EventTime\", \"EventType\", \"ExecutionProcessID\", \"FilterRTID\", \"Hostname\", \"Keywords\", \"LayerName\", \"LayerRTID\", \"Message\", \"Opcode\", \"OpcodeValue\", \"ProcessId\", \"Protocol\", \"ProviderGuid\", \"RecordNumber\", \"Severity\", \"SeverityValue\", \"SourceAddress\"]"
+  }
+]

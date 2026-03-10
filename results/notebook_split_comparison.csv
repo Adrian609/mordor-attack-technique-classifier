@@ -1,0 +1,3 @@
+split_method,macro_f1,weighted_f1,support
+random_row_split (legacy),0.7321274556104551,0.9134506299757613,2065
+clean_purged_contiguous_split,0.6124616585891823,0.8927635968721062,2051

@@ -1,32 +1,74 @@
-from pathlib import Path
+from __future__ import annotations
+
 import json
+from pathlib import Path
+from typing import Any
 
-DATASET_DIR = Path("data/raw/mordor/execution_empire_launcher_vbs")
+import pandas as pd
 
-json_files = list(DATASET_DIR.rglob("*.json"))
-print(f"Found {len(json_files)} JSON files")
+from .config import RESULTS_DIR, ensure_project_dirs
+from .load_mordor import build_manifest
+from .parse_events import detect_json_format, iter_json_events
 
-if json_files:
-    sample = json_files[0]
-    print(f"Sample file: {sample}")
 
-    with open(sample, "r", encoding="utf-8") as f:
-        first_char = f.read(1)
-        f.seek(0)
+def first_event_keys(path: Path, limit: int = 25) -> list[str]:
+    for event in iter_json_events(path):
+        if isinstance(event, dict):
+            return sorted(event.keys())[:limit]
+    return []
 
-        if first_char == "{":
-            data = json.load(f)
-            print(type(data))
-            if isinstance(data, dict):
-                print("Top-level keys:", list(data.keys())[:20])
-        elif first_char == "[":
-            data = json.load(f)
-            print(type(data))
-            if isinstance(data, list) and data:
-                print("First item type:", type(data[0]))
-                if isinstance(data[0], dict):
-                    print("First item keys:", list(data[0].keys())[:20])
-        else:
-            first_line = f.readline()
-            print("Looks like JSONL or text")
-            print(first_line[:500])
+
+def inspect_files() -> pd.DataFrame:
+    rows: list[dict[str, Any]] = []
+
+    for scenario in build_manifest():
+        for json_file in scenario.json_files:
+            rows.append(
+                {
+                    "scenario_name": scenario.scenario_name,
+                    "canonical_name": scenario.canonical_name,
+                    "technique_id": scenario.technique_id,
+                    "file_path": str(json_file),
+                    "size_mb": round(json_file.stat().st_size / (1024 * 1024), 3),
+                    "json_format_guess": detect_json_format(json_file),
+                    "sample_keys": json.dumps(first_event_keys(json_file)),
+                }
+            )
+
+    if not rows:
+        return pd.DataFrame(
+            columns=[
+                "scenario_name",
+                "canonical_name",
+                "technique_id",
+                "file_path",
+                "size_mb",
+                "json_format_guess",
+                "sample_keys",
+            ]
+        )
+
+    return pd.DataFrame(rows).sort_values(["scenario_name", "file_path"]).reset_index(drop=True)
+
+
+def main() -> None:
+    ensure_project_dirs()
+    df = inspect_files()
+
+    if df.empty:
+        print("No files found to inspect.")
+        return
+
+    print(df[["scenario_name", "technique_id", "json_format_guess", "size_mb"]].to_string(index=False))
+
+    csv_path = RESULTS_DIR / "dataset_inspection.csv"
+    json_path = RESULTS_DIR / "dataset_inspection.json"
+    df.to_csv(csv_path, index=False)
+    df.to_json(json_path, orient="records", indent=2)
+
+    print(f"\n[OK] Wrote {csv_path}")
+    print(f"[OK] Wrote {json_path}")
+
+
+if __name__ == "__main__":
+    main()
